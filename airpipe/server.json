@@ -3,7 +3,7 @@
   "name": "io.airpipe/airpipe",
   "title": "Air Pipe",
   "description": "Build, validate, deploy — HTTP APIs, cron jobs, webhooks and MCP tools — from your AI client.",
-  "version": "1.38.2",
+  "version": "2026.7.28",
   "websiteUrl": "https://airpipe.io/",
   "icons": [
     {

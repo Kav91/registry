@@ -29,7 +29,7 @@ $ curl -X POST https://api.airpipe.io/mcp -d '{"jsonrpc":"2.0","id":1,"method":"
 |---|---|---|
 | `name` | `io.airpipe/airpipe` | requires **DNS auth** — see below |
 | `title` | Air Pipe | live `serverInfo.title` |
-| `version` | 1.38.2 | live `serverInfo.version` |
+| `version` | 2026.7.28 | listing version — **deliberately decoupled** from the engine build, see below |
 | `description` | 93 chars | schema max is 100 |
 | `remotes[0].type` | `streamable-http` | `GET` returns 405, `POST initialize` returns 200 |
 | `remotes[0].url` | `https://api.airpipe.io/mcp` | publicly reachable, unauthenticated `initialize` succeeds |
@@ -79,6 +79,28 @@ mcp-publisher publish
 curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.airpipe/airpipe"
 ```
 
+## Version policy — date-based, decoupled from the engine
+
+**Use `YYYY.M.D` (no zero-padding). Bump it on every publish.**
+
+The first publish used `1.38.2` to mirror the engine's `serverInfo.version`. That was a mistake, for
+two reasons:
+
+1. **Version collision.** Registry versions are immutable and permanently claimed. Spending `1.38.3`
+   on a metadata fix means the engine can never publish its own `1.38.3` — every listing correction
+   would eat into the engine's future version space.
+2. **It implies a choice users don't have.** This is a *remote* server: clients connect to one URL
+   and cannot select a backend build. Tying the listing to the engine version suggests a versioned
+   artifact that doesn't exist, and would force a republish on every engine release for no client
+   benefit.
+
+Date versions sort above `1.38.2` (major `2026` > `1`), parse as semver so the registry marks them
+latest, and can never collide with an engine version.
+
+**Always use the non-padded form** (`2026.7.28`, not `2026.07.28`). The padded form is not
+semver-parseable, and mixing the two breaks sort order — the registry would then mark whichever was
+published last as latest regardless of date.
+
 ## Where this file should ultimately live
 
 Not in this fork. `server.json` belongs beside the server it describes — the Air Pipe repo that owns
@@ -94,8 +116,6 @@ version moves — it is already pinned to 1.38.2.
 1. **DNS or GitHub namespace?** Recommend DNS.
 2. **`io.airpipe/airpipe`, or a distinct slug** like `io.airpipe/platform`? Current value matches
    live `serverInfo.name`, which keeps clients consistent.
-3. **Version policy.** Pinned to engine 1.38.2 today. Registry versions are immutable per version —
-   republishing on every engine release needs either automation or a decision to version the MCP
-   surface separately from the engine.
+3. ~~Version policy.~~ **Decided 2026-07-28 — date-based listing versions.**
 4. **Token guidance.** The `Authorization` description points at `https://app.airpipe.io/` for token
    creation — confirm that is the right page for a new user.
