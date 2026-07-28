@@ -30,7 +30,7 @@ $ curl -X POST https://api.airpipe.io/mcp -d '{"jsonrpc":"2.0","id":1,"method":"
 | `name` | `io.airpipe/airpipe` | requires **DNS auth** — see below |
 | `title` | Air Pipe | live `serverInfo.title` |
 | `version` | 1.38.2 | live `serverInfo.version` |
-| `description` | 86 chars | schema max is 100 |
+| `description` | 93 chars | schema max is 100 |
 | `remotes[0].type` | `streamable-http` | `GET` returns 405, `POST initialize` returns 200 |
 | `remotes[0].url` | `https://api.airpipe.io/mcp` | publicly reachable, unauthenticated `initialize` succeeds |
 | `headers[0]` | `Authorization`, required, secret | from the working client config |
