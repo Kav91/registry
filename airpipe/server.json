@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.airpipe/airpipe",
+  "title": "Air Pipe",
+  "description": "Create, validate and deploy Air Pipe configs — HTTP APIs, jobs, webhooks and MCP tools",
+  "version": "1.38.2",
+  "websiteUrl": "https://airpipe.io/",
+  "icons": [
+    {
+      "src": "https://airpipe.io/images/ap-logo-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.airpipe.io/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Air Pipe API token as a bearer credential, e.g. 'Bearer <token>'. Create one at https://app.airpipe.io/",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.airpipe": {
+        "docs": "https://docs.airpipe.io/",
+        "marketplace": "https://airpipe.io/marketplace",
+        "selfHost": "https://docs.airpipe.io/docs/install"
+      }
+    }
+  }
+}
